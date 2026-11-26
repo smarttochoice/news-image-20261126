@@ -82,14 +82,16 @@ hx, hy, hw, hh = 24, 124, W - 48, 272
 d.rectangle([hx, hy, hx + hw, hy + hh], outline=INK, width=3, fill=CARD)
 d.rectangle([hx, hy, hx + hw, hy + 8], fill=NAVY)
 # globe + percent pictogram, left
+def oval_box(cx, cy, rx, ry):
+    return [cx - rx, cy - ry, cx + rx, cy + ry]
+
+
 gx0, gy0 = 140, 252
-d.ellipse([gx0 - 62, gy0 - 62, gx0 + 62, gy0 + 62], fill=SKY, outline=INK,
-          width=3)
-d.ellipse([gx0 - 62, gy0 - 62, gx0 + 62, gy0 + 62], outline=INK, width=3)
-d.arc([gx0 - 62, gy0 - 62, gx0 + 62, gy0 + 62], 0, 360, fill=INK, width=2)
+d.ellipse(oval_box(gx0, gy0, 62, 62), fill=SKY, outline=INK, width=3)
+d.arc(oval_box(gx0, gy0, 62, 62), 0, 360, fill=INK, width=2)
 d.line([(gx0 - 62, gy0), (gx0 + 62, gy0)], fill=INK, width=2)
-d.ellipse([gx0 - 26, gy0 - 62, gx0 + 26, gy0 + 62], outline=INK, width=2)
-d.arc([gx0 - 48, gy0 - 30, gx0 + 48, gy0 + 30], 0, 360, fill=INK, width=2)
+d.ellipse(oval_box(gx0, gy0, 26, 62), outline=INK, width=2)
+d.arc(oval_box(gx0, gy0, 48, 30), 0, 360, fill=INK, width=2)
 d.text((gx0 + 52, gy0 - 6), "%", font=serif_b(64), fill=CRIMSON)
 burst = []
 for i in range(10):
